@@ -1,0 +1,229 @@
+/* Follow the active daisyUI theme. */
+.planora-shell {
+  --accent: oklch(var(--p));
+  --on-accent: oklch(var(--pc));
+  --paper: oklch(var(--b1));
+  --surface: oklch(var(--b2));
+  --ink: oklch(var(--bc));
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --muted: color-mix(in srgb, var(--ink) 74%, var(--paper));
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 12% 15%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 48%), var(--surface);
+}
+
+.planora-shell .navbar {
+  border-bottom: 1px solid var(--line);
+  padding-inline: clamp(0.75rem, 4vw, 3rem);
+  box-shadow: none;
+}
+
+.planora-brand {
+  gap: 0.55rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.planora-main {
+  flex: 1;
+  width: min(62rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: clamp(5.75rem, 11vw, 8rem) 3rem;
+}
+
+.planora-welcome {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.75rem;
+  background: var(--paper);
+  box-shadow: 0 18px 52px rgb(0 0 0 / 9%);
+}
+
+.planora-intro {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  overflow: hidden;
+  min-height: 24rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.planora-intro::after {
+  position: absolute;
+  z-index: -1;
+  inset: auto -12rem -19rem auto;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 22px, color-mix(in srgb, var(--on-accent) 17%, transparent) 23px 25px);
+  content: "";
+  pointer-events: none;
+}
+
+.planora-intro-icon,
+.planora-heading-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  font-size: 1.5rem;
+}
+
+.planora-intro-icon {
+  border: 1px solid color-mix(in srgb, var(--on-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--on-accent) 12%, transparent);
+}
+
+.planora-intro h1,
+.planora-heading h1 {
+  font-size: clamp(1.9rem, 4.6vw, 3.55rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+}
+
+.planora-intro p {
+  max-width: 29ch;
+}
+
+.planora-login {
+  align-self: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.planora-login h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.planora-login p,
+.planora-task-content small {
+  color: var(--muted);
+}
+
+.planora-login p {
+  margin: 0.4rem 0 1.4rem;
+}
+
+.planora-login .input,
+.planora-task-form .input,
+.planora-login .btn-primary,
+.planora-task-form .btn-primary {
+  border-radius: 0.85rem;
+}
+
+.planora-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.planora-heading-icon {
+  flex: 0 0 auto;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.planora-board {
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: var(--paper);
+}
+
+.planora-task-form {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.planora-task-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.planora-task-list {
+  margin-top: 1rem;
+}
+
+.planora-task-items {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.planora-task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.75rem 0.7rem 1rem;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 0.85rem;
+  background: var(--surface);
+}
+
+.planora-task-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.planora-task-content h2 {
+  font-weight: 650;
+}
+
+.planora-task-content small {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.planora-empty {
+  padding: 1.8rem 0.8rem;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 0.85rem;
+  color: var(--muted);
+}
+
+.planora-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  width: min(62rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding: 1.1rem 0 1.4rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.planora-footer strong {
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .planora-welcome {
+    grid-template-columns: 1fr;
+    border-radius: 1.25rem;
+  }
+
+  .planora-intro {
+    min-height: auto;
+    gap: 0.75rem;
+  }
+
+  .planora-intro h1 br {
+    display: none;
+  }
+}
